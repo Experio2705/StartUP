@@ -42,12 +42,19 @@ export default function PrivacyPage() {
               <h2 id="who-we-are" className="text-2xl font-semibold text-white">1. Who we are</h2>
               <div className="mt-5 space-y-4 text-base leading-relaxed text-mist-400">
                 <p>
-                  CONTINUUM DIGITAL is a digital agency based in Pune, Maharashtra, India. It provides
-                  website development, business automation and digital growth services. Legal entity
-                  status: <ToConfirm>[TO CONFIRM: legal entity status and registered business name]</ToConfirm>.
-                  Registered address: <ToConfirm>[TO CONFIRM: registered business address]</ToConfirm>.
-                  Contact: continuumdigital.team@gmail.com.
+                  CONTINUUM DIGITAL is a digital agency being established by its founders, based in
+                  Pune, Maharashtra, India. It offers website development, business automation and
+                  digital growth services. The agency is not yet formally registered.
                 </p>
+                <p>
+                  Founders responsible for this policy and for enquiries:{' '}
+                  <ToConfirm>
+                    [TO CONFIRM: names of the founders, or the person responsible for handling
+                    enquiries]
+                  </ToConfirm>
+                </p>
+                <p>Contact: continuumdigital.team@gmail.com</p>
+                <p>WhatsApp: +91 87678 67635</p>
               </div>
             </section>
 
@@ -67,11 +74,11 @@ export default function PrivacyPage() {
                   privacy policy.
                 </p>
                 <p>
-                  This website does not include analytics or advertising trackers. Our hosting provider
-                  may keep standard server logs, such as IP address and browser type, to operate the site.
-                  {' '}
+                  This website does not include analytics or advertising trackers, and it does not
+                  require you to create an account. Our hosting provider may keep standard server logs,
+                  such as IP address and browser type, to operate the site.{' '}
                   <ToConfirm>
-                    [TO CONFIRM: hosting provider and whether its logs are retained, and for how long.]
+                    [TO CONFIRM: hosting provider, and how long its server logs are kept]
                   </ToConfirm>
                 </p>
               </div>
@@ -162,9 +169,7 @@ export default function PrivacyPage() {
               <div className="mt-5 space-y-4 text-base leading-relaxed text-mist-400">
                 <p>
                   We keep enquiry information for{' '}
-                  <ToConfirm>
-                    [TO CONFIRM: retention period, for example "12 months after the last contact"]
-                  </ToConfirm>{' '}
+                  <ToConfirm>[TO CONFIRM: retention period]</ToConfirm>{' '}
                   and then delete it, unless we need it to meet a legal obligation or to manage an active
                   project. Emails in our inbox follow the retention settings of our email account.
                   Formspree retention follows its own policy as described in section 5.
@@ -177,11 +182,13 @@ export default function PrivacyPage() {
               <div className="mt-5 space-y-4 text-base leading-relaxed text-mist-400">
                 <p>
                   We take reasonable steps to protect your information. The contact form is served over
-                  HTTPS <ToConfirm>[TO CONFIRM: site is served over HTTPS]</ToConfirm>. Access to the
-                  enquiry inbox is limited to the people who work on your enquiry. The website does not
-                  store payment details or passwords. No method of sending information over the internet
-                  is completely secure, so please avoid sending sensitive personal information through
-                  the form.
+                  HTTPS{' '}
+                  <ToConfirm>[TO CONFIRM: the live site is served over HTTPS]</ToConfirm>. Access to
+                  the enquiry inbox is limited to the people who work on your enquiry.{' '}
+                  <ToConfirm>[TO CONFIRM: this access practice is in place]</ToConfirm>. The website
+                  does not store payment details or passwords. No method of sending information over the
+                  internet is completely secure, so please avoid sending sensitive personal information
+                  through the form.
                 </p>
               </div>
             </section>
@@ -194,11 +201,14 @@ export default function PrivacyPage() {
                 <p>
                   You can ask us to access, correct or delete the personal information we hold about you,
                   or to stop using it, by emailing continuumdigital.team@gmail.com. We will respond within{' '}
-                  <ToConfirm>[TO CONFIRM: response timeframe]</ToConfirm>. Depending on where you live,
-                  you may have additional rights under applicable data protection law.{' '}
+                  <ToConfirm>[TO CONFIRM: response timeframe]</ToConfirm>.
+                </p>
+                <p>
+                  Where applicable data protection law gives you additional rights, we will consider
+                  your requests in line with that law.{' '}
                   <ToConfirm>
-                    [TO CONFIRM: the applicable Indian data protection law, including the Digital Personal
-                    Data Protection Act, 2023, and any other law that applies to the business.]
+                    [TO CONFIRM: the founders, ideally with legal advice, decide which data protection
+                    laws are referenced here, for example the Digital Personal Data Protection Act, 2023]
                   </ToConfirm>
                 </p>
               </div>
@@ -229,9 +239,6 @@ export default function PrivacyPage() {
                 <p>Email: continuumdigital.team@gmail.com</p>
                 <p>
                   WhatsApp: +91 87678 67635 (the WhatsApp link on this site opens a chat with us)
-                </p>
-                <p>
-                  Address: <ToConfirm>[TO CONFIRM: registered business address]</ToConfirm>
                 </p>
               </div>
             </section>
