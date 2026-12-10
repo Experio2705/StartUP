@@ -1,4 +1,5 @@
-import { Mail, MapPin, MessageCircle } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { Check, Copy, Mail, MapPin, MessageCircle } from 'lucide-react'
 import { contact, getMailtoLink, getWhatsappLink } from '../../config/contact.js'
 
 const Item = ({ icon: Icon, label, children }) => (
@@ -14,8 +15,45 @@ const Item = ({ icon: Icon, label, children }) => (
 )
 
 export default function ContactInfo() {
+  const [copyStatus, setCopyStatus] = useState('idle')
+  const resetTimerRef = useRef(null)
   const emailLink = getMailtoLink()
   const whatsappLink = getWhatsappLink()
+
+  useEffect(
+    () => () => {
+      if (resetTimerRef.current) window.clearTimeout(resetTimerRef.current)
+    },
+    [],
+  )
+
+  const copyEmail = async () => {
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(contact.email)
+      } else {
+        const textarea = document.createElement('textarea')
+        textarea.value = contact.email
+        textarea.setAttribute('readonly', '')
+        textarea.style.position = 'fixed'
+        textarea.style.opacity = '0'
+        document.body.appendChild(textarea)
+        textarea.select()
+
+        try {
+          if (!document.execCommand('copy')) throw new Error('Copy command failed')
+        } finally {
+          document.body.removeChild(textarea)
+        }
+      }
+
+      setCopyStatus('copied')
+      if (resetTimerRef.current) window.clearTimeout(resetTimerRef.current)
+      resetTimerRef.current = window.setTimeout(() => setCopyStatus('idle'), 2000)
+    } catch {
+      setCopyStatus('failed')
+    }
+  }
 
   return (
     <div>
@@ -30,12 +68,33 @@ export default function ContactInfo() {
       <div className="mt-8 space-y-4">
         <Item icon={Mail} label="Email">
           {emailLink ? (
-            <a
-              href={emailLink}
-              className="transition-colors duration-300 ease-premium hover:text-electric-300"
-            >
-              {contact.email}
-            </a>
+            <div className="flex flex-wrap items-center gap-2">
+              <a
+                href={emailLink}
+                className="transition-colors duration-300 ease-premium hover:text-electric-300"
+              >
+                {contact.email}
+              </a>
+              <button
+                type="button"
+                aria-label="Copy email address"
+                onClick={copyEmail}
+                className="inline-flex items-center gap-1 rounded-full border border-white/10 px-3 py-1 text-xs text-mist-50 transition-colors duration-300 ease-premium hover:bg-white/5"
+              >
+                {copyStatus === 'copied' ? (
+                  <Check size={12} aria-hidden="true" />
+                ) : (
+                  <Copy size={12} aria-hidden="true" />
+                )}
+                Copy
+              </button>
+              <span role="status" className="text-xs">
+                {copyStatus === 'copied' && <span className="text-electric-300">Copied</span>}
+                {copyStatus === 'failed' && (
+                  <span className="text-signal-400">Copy failed, select the address manually</span>
+                )}
+              </span>
+            </div>
           ) : (
             <span className="text-mist-600">Not set up yet</span>
           )}
