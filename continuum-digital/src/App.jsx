@@ -1,6 +1,11 @@
 import { MotionConfig } from 'framer-motion'
 import Navbar from './components/layout/Navbar.jsx'
+import Footer from './components/layout/Footer.jsx'
 import Hero from './sections/Hero.jsx'
+import Services from './sections/Services.jsx'
+import Work from './sections/Work.jsx'
+import About from './sections/About.jsx'
+import Contact from './sections/Contact.jsx'
 
 export default function App() {
   return (
@@ -8,7 +13,12 @@ export default function App() {
       <Navbar />
       <main>
         <Hero />
+        <Services />
+        <Work />
+        <About />
+        <Contact />
       </main>
+      <Footer />
     </MotionConfig>
   )
 }
