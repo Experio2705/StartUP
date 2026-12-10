@@ -9,9 +9,9 @@ const APPROACH_ICONS = { Search, Hammer, Sprout }
 
 export default function About() {
   return (
-    <section id="about" className="scroll-mt-20 bg-ink-950 py-24 sm:py-32">
+    <section id="about" className="scroll-mt-20 overflow-x-hidden bg-ink-950 py-24 sm:py-32">
       <div className="container-page">
-        <div className="grid items-center gap-10 lg:grid-cols-[55fr_45fr] lg:gap-14">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
           <SectionHeading
             eyebrow={about.intro.eyebrow}
             title={about.intro.heading}
@@ -20,16 +20,17 @@ export default function About() {
           <AboutVisual />
         </div>
 
-        <div className="mt-20 grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-end">
+        <div className="mt-16 lg:mt-20">
           <MissionCard heading={about.mission.heading} text={about.mission.text} />
-          <div>
-            <p className="text-xs font-medium uppercase tracking-[0.3em] text-electric-300">
-              {about.approach.eyebrow}
-            </p>
-            <h2 className="mt-4 text-3xl font-semibold text-white sm:text-4xl">
-              {about.approach.heading}
-            </h2>
-          </div>
+        </div>
+
+        <div className="mt-20">
+          <p className="text-xs font-medium uppercase tracking-[0.3em] text-electric-300">
+            {about.approach.eyebrow}
+          </p>
+          <h2 className="mt-4 text-3xl font-semibold text-white sm:text-4xl">
+            {about.approach.heading}
+          </h2>
         </div>
 
         <div className="relative mt-14">
