@@ -2,17 +2,39 @@ import { useEffect, useRef, useState } from 'react'
 import { Check, Copy, Mail, MapPin, MessageCircle } from 'lucide-react'
 import { contact, getMailtoLink, getWhatsappLink } from '../../config/contact.js'
 
-const Item = ({ icon: Icon, label, children }) => (
-  <div className="surface-glass flex items-center gap-4 p-5">
-    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-white/10 text-electric-300">
-      <Icon size={20} strokeWidth={1.5} aria-hidden="true" />
-    </div>
-    <div>
-      <p className="text-xs font-medium uppercase tracking-[0.2em] text-mist-400">{label}</p>
-      <div className="mt-1 text-sm text-mist-50">{children}</div>
-    </div>
-  </div>
-)
+const Item = ({ icon: Icon, label, children, href }) => {
+  const content = (
+    <>
+      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-white/10 text-electric-300 transition-colors duration-300 ease-premium group-hover:border-electric-300/40">
+        <Icon size={20} strokeWidth={1.5} aria-hidden="true" />
+      </div>
+      <div>
+        <p className="text-xs font-medium uppercase tracking-[0.2em] text-mist-400">{label}</p>
+        <div className="mt-1 text-sm text-mist-50 transition-colors duration-300 ease-premium group-hover:text-electric-300">
+          {children}
+        </div>
+      </div>
+    </>
+  )
+
+  const className = `surface-glass flex items-center gap-4 p-5 transition-colors duration-300 ease-premium ${
+    href ? 'group' : ''
+  }`
+
+  return href ? (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Chat on WhatsApp with CONTINUUM DIGITAL"
+      className={className}
+    >
+      {content}
+    </a>
+  ) : (
+    <div className={className}>{content}</div>
+  )
+}
 
 export default function ContactInfo() {
   const [copyStatus, setCopyStatus] = useState('idle')
@@ -102,16 +124,12 @@ export default function ContactInfo() {
         <Item icon={MapPin} label="Location">
           {contact.location}
         </Item>
-        <Item icon={MessageCircle} label="WhatsApp">
+        <Item icon={MessageCircle} label="WhatsApp" href={whatsappLink}>
           {whatsappLink ? (
-            <a
-              href={whatsappLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="transition-colors duration-300 ease-premium hover:text-electric-300"
-            >
-              Chat on WhatsApp
-            </a>
+            <>
+              <span>Chat on WhatsApp</span>
+              <span className="block text-xs text-mist-400">{contact.whatsappDisplay}</span>
+            </>
           ) : (
             <span className="text-mist-600">Not set up yet</span>
           )}

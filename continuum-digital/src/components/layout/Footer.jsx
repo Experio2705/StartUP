@@ -87,24 +87,36 @@ export default function Footer() {
                   )}
                 </div>
               </div>
-              <div className="flex items-start gap-3">
-                <MessageCircle size={18} className="mt-0.5 text-electric-300" aria-hidden="true" />
-                <div>
-                  <p className="text-xs text-mist-400">WhatsApp</p>
-                  {whatsappLink ? (
-                    <a
-                      href={whatsappLink}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-1 block text-sm text-mist-50 transition-colors duration-300 ease-premium hover:text-electric-300"
-                    >
+              {whatsappLink ? (
+                <a
+                  href={whatsappLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Chat on WhatsApp with CONTINUUM DIGITAL"
+                  className="group flex items-start gap-3"
+                >
+                  <MessageCircle
+                    size={18}
+                    className="mt-0.5 text-electric-300 transition-colors duration-300 ease-premium group-hover:text-electric-300"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <p className="text-xs text-mist-400">WhatsApp</p>
+                    <p className="mt-1 text-sm text-mist-50 transition-colors duration-300 ease-premium group-hover:text-electric-300">
                       Chat on WhatsApp
-                    </a>
-                  ) : (
+                    </p>
+                    <p className="mt-1 text-xs text-mist-400">{contact.whatsappDisplay}</p>
+                  </div>
+                </a>
+              ) : (
+                <div className="flex items-start gap-3">
+                  <MessageCircle size={18} className="mt-0.5 text-electric-300" aria-hidden="true" />
+                  <div>
+                    <p className="text-xs text-mist-400">WhatsApp</p>
                     <p className="mt-1 text-sm text-mist-600">Not set up yet</p>
-                  )}
+                  </div>
                 </div>
-              </div>
+              )}
             </div>
           </motion.div>
         </div>
