@@ -3,6 +3,8 @@ import Navbar from './components/layout/Navbar.jsx'
 import Footer from './components/layout/Footer.jsx'
 import Hero from './sections/Hero.jsx'
 import Services from './sections/Services.jsx'
+import Why from './sections/Why.jsx'
+import Process from './sections/Process.jsx'
 import Work from './sections/Work.jsx'
 import About from './sections/About.jsx'
 import Contact from './sections/Contact.jsx'
@@ -14,6 +16,8 @@ export default function App() {
       <main>
         <Hero />
         <Services />
+        <Why />
+        <Process />
         <Work />
         <About />
         <Contact />
