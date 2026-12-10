@@ -26,6 +26,7 @@ export default function Footer({ homePath = '' }) {
               alt="CONTINUUM DIGITAL"
               width="640"
               height="350"
+              loading="lazy"
               className="h-auto w-48 sm:w-56"
             />
             <p className="mt-3 text-xs font-medium uppercase tracking-[0.2em] text-electric-300">
@@ -83,7 +84,7 @@ export default function Footer({ homePath = '' }) {
                       {contact.email}
                     </a>
                   ) : (
-                    <p className="mt-1 text-sm text-mist-600">Not set up yet</p>
+                    <p className="mt-1 text-sm text-mist-400">Not set up yet</p>
                   )}
                 </div>
               </div>
@@ -113,7 +114,7 @@ export default function Footer({ homePath = '' }) {
                   <MessageCircle size={18} className="mt-0.5 text-electric-300" aria-hidden="true" />
                   <div>
                     <p className="text-xs text-mist-400">WhatsApp</p>
-                    <p className="mt-1 text-sm text-mist-600">Not set up yet</p>
+                    <p className="mt-1 text-sm text-mist-400">Not set up yet</p>
                   </div>
                 </div>
               )}

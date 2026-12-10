@@ -99,7 +99,6 @@ export default function ContactInfo() {
               </a>
               <button
                 type="button"
-                aria-label="Copy email address"
                 onClick={copyEmail}
                 className="inline-flex items-center gap-1 rounded-full border border-white/10 px-3 py-1 text-xs text-mist-50 transition-colors duration-300 ease-premium hover:bg-white/5"
               >
@@ -108,7 +107,7 @@ export default function ContactInfo() {
                 ) : (
                   <Copy size={12} aria-hidden="true" />
                 )}
-                Copy
+                Copy email
               </button>
               <span role="status" className="text-xs">
                 {copyStatus === 'copied' && <span className="text-electric-300">Copied</span>}
@@ -118,7 +117,7 @@ export default function ContactInfo() {
               </span>
             </div>
           ) : (
-            <span className="text-mist-600">Not set up yet</span>
+            <span className="text-mist-400">Not set up yet</span>
           )}
         </Item>
         <Item icon={MapPin} label="Location">
@@ -131,7 +130,7 @@ export default function ContactInfo() {
               <span className="block text-xs text-mist-400">{contact.whatsappDisplay}</span>
             </>
           ) : (
-            <span className="text-mist-600">Not set up yet</span>
+            <span className="text-mist-400">Not set up yet</span>
           )}
         </Item>
       </div>

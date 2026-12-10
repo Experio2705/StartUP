@@ -17,7 +17,7 @@ export default function FormField({ id, label, required = false, hint, error, ch
         'aria-describedby': describedBy,
       })}
       {hint && !error && (
-        <p id={`${id}-hint`} className="mt-2 text-xs text-mist-600">
+        <p id={`${id}-hint`} className="mt-2 text-xs text-mist-400">
           {hint}
         </p>
       )}

@@ -50,7 +50,7 @@ export default function CatalogueMockup({ size = 'card' }) {
             <span className="text-white">250 kg</span>
           </div>
         </div>
-        <p className="mt-3 text-right text-[6px] text-mist-600">Page 01 / 12</p>
+        <p className="mt-3 text-right text-[6px] text-mist-400">Page 01 / 12</p>
       </div>
     </div>
   )

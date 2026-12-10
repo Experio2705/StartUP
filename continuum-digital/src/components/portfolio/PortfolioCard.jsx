@@ -15,16 +15,15 @@ export default function PortfolioCard({ project, onOpen, delay = 0 }) {
       transition={{ duration: 0.5, delay, ease: motionTokens.ease }}
       className="surface-glass group flex h-full flex-col overflow-hidden transition-colors duration-300 hover:border-electric-300/40"
     >
-      <button
-        type="button"
-        aria-label={`Open ${project.title} concept`}
+      <div
+        aria-hidden="true"
         onClick={(event) => onOpen(project, event.currentTarget)}
-        className="h-64 w-full overflow-hidden bg-ink-900 text-left sm:h-72"
+        className="h-64 w-full cursor-pointer overflow-hidden bg-ink-900 sm:h-72"
       >
         <div className="h-full w-full transition-transform duration-700 ease-premium group-hover:scale-[1.04]">
           <Mockup size="card" />
         </div>
-      </button>
+      </div>
 
       <div className="flex flex-1 flex-col p-6">
         <p className="text-xs font-medium uppercase tracking-[0.3em] text-electric-300">

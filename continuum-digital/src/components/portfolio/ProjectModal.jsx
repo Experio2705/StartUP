@@ -6,6 +6,7 @@ import { mockups } from './mockups/index.js'
 
 export default function ProjectModal({ project, onClose, returnFocusRef }) {
   const closeRef = useRef(null)
+  const dialogRef = useRef(null)
   const Mockup = project ? mockups[project.visual] : null
 
   useEffect(() => {
@@ -17,7 +18,35 @@ export default function ProjectModal({ project, onClose, returnFocusRef }) {
     closeRef.current?.focus()
 
     const onKeyDown = (event) => {
-      if (event.key === 'Escape') onClose()
+      if (event.key === 'Escape') {
+        event.preventDefault()
+        onClose()
+        return
+      }
+      if (event.key !== 'Tab' || !dialogRef.current) return
+
+      // Keep focus inside the dialog: cycle between the first and last focusable element.
+      const focusable = Array.from(
+        dialogRef.current.querySelectorAll(
+          'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])',
+        ),
+      )
+      if (focusable.length === 0) return
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      if (
+        event.shiftKey &&
+        (document.activeElement === first || !dialogRef.current.contains(document.activeElement))
+      ) {
+        event.preventDefault()
+        last.focus()
+      } else if (
+        !event.shiftKey &&
+        (document.activeElement === last || !dialogRef.current.contains(document.activeElement))
+      ) {
+        event.preventDefault()
+        first.focus()
+      }
     }
     window.addEventListener('keydown', onKeyDown)
 
@@ -42,6 +71,7 @@ export default function ProjectModal({ project, onClose, returnFocusRef }) {
           }}
         >
           <motion.div
+            ref={dialogRef}
             role="dialog"
             aria-modal="true"
             aria-labelledby="project-modal-title"
@@ -61,7 +91,7 @@ export default function ProjectModal({ project, onClose, returnFocusRef }) {
               <X size={18} aria-hidden="true" />
             </button>
 
-            <div className="h-[320px] overflow-hidden bg-ink-900 sm:h-[440px]">
+            <div aria-hidden="true" className="h-[320px] overflow-hidden bg-ink-900 sm:h-[440px]">
               <Mockup size="modal" />
             </div>
 

@@ -55,7 +55,7 @@ export default function BakeryMockup({ size = 'card' }) {
             <div key={stage} className="flex flex-col items-center">
               <CheckCircle2
                 size={modal ? 12 : 9}
-                className={index <= 2 ? 'text-electric-300' : 'text-mist-600'}
+                className={index <= 2 ? 'text-electric-300' : 'text-mist-400'}
                 aria-hidden="true"
               />
               <span className="mt-1 text-[5px] text-mist-400">{stage}</span>

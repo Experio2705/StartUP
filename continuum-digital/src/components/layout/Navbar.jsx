@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
 import { motion as motionTokens } from '../../design/tokens.js'
@@ -16,12 +16,36 @@ const CTA_CLASS =
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
+  const toggleRef = useRef(null)
+  const menuRef = useRef(null)
 
   useEffect(() => {
     if (!open) return undefined
+
+    // Move focus into the menu so keyboard users land on the first link.
+    menuRef.current?.querySelector('a')?.focus()
+
     const onKey = (event) => {
-      if (event.key === 'Escape') setOpen(false)
+      if (event.key === 'Escape') {
+        setOpen(false)
+        toggleRef.current?.focus()
+        return
+      }
+      if (event.key !== 'Tab' || !menuRef.current) return
+
+      // Keep Tab and Shift+Tab cycling between the menu toggle and the menu links.
+      const focusable = [toggleRef.current, ...menuRef.current.querySelectorAll('a[href]')]
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault()
+        first.focus()
+      }
     }
+
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [open])
@@ -31,10 +55,10 @@ export default function Navbar() {
       <nav aria-label="Primary" className="container-page flex h-20 items-center justify-between">
         <a href="#home" className="flex flex-col leading-none" aria-label="CONTINUUM Digital, home">
           <img
-            src="/brand/continuum-logo-full.png"
+            src="/brand/continuum-logo-footer.png"
             alt=""
-            width="1000"
-            height="546"
+            width="640"
+            height="350"
             decoding="async"
             className="block h-14 w-auto sm:h-16"
           />
@@ -59,6 +83,7 @@ export default function Navbar() {
           </a>
 
           <button
+            ref={toggleRef}
             type="button"
             className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-mist-50 transition-colors hover:bg-white/5 md:hidden"
             aria-expanded={open}
@@ -74,6 +99,7 @@ export default function Navbar() {
       <AnimatePresence>
         {open && (
           <motion.div
+            ref={menuRef}
             id="mobile-menu"
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}

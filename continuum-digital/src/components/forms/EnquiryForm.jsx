@@ -325,7 +325,7 @@ export default function EnquiryForm() {
                 className={`${fieldClass(Boolean(errors.projectDetails))} resize-y`}
               />
             </FormField>
-            <p aria-live="off" className="-mt-3 text-right text-xs text-mist-600">
+            <p aria-live="off" className="-mt-3 text-right text-xs text-mist-400">
               {values.projectDetails.length} / 2000
             </p>
 
