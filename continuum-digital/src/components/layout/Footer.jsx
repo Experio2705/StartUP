@@ -12,7 +12,7 @@ const columnMotion = (delay) => ({
   transition: { duration: 0.45, delay },
 })
 
-export default function Footer() {
+export default function Footer({ homePath = '' }) {
   const emailLink = getMailtoLink()
   const whatsappLink = getWhatsappLink()
 
@@ -42,7 +42,7 @@ export default function Footer() {
               {site.navLinks.map((link) => (
                 <li key={link.href}>
                   <a
-                    href={link.href}
+                    href={`${homePath}${link.href}`}
                     className="text-sm text-mist-400 transition-colors duration-300 ease-premium hover:text-electric-300"
                   >
                     {link.label}
@@ -58,7 +58,7 @@ export default function Footer() {
               {site.serviceLinks.map((link) => (
                 <li key={link.label}>
                   <a
-                    href={link.href}
+                    href={`${homePath}${link.href}`}
                     className="text-sm text-mist-400 transition-colors duration-300 ease-premium hover:text-electric-300"
                   >
                     {link.label}
@@ -121,8 +121,14 @@ export default function Footer() {
           </motion.div>
         </div>
 
-        <div className="border-t border-white/10 py-6 text-sm text-mist-400">
-          © {CURRENT_YEAR} CONTINUUM DIGITAL. All rights reserved.
+        <div className="flex flex-col gap-3 border-t border-white/10 py-6 text-sm text-mist-400 sm:flex-row sm:items-center sm:justify-between">
+          <p>© {CURRENT_YEAR} CONTINUUM DIGITAL. All rights reserved.</p>
+          <a
+            href="/privacy.html"
+            className="transition-colors duration-300 ease-premium hover:text-electric-300"
+          >
+            Privacy Policy
+          </a>
         </div>
       </div>
     </footer>
