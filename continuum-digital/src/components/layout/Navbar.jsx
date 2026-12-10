@@ -30,8 +30,14 @@ export default function Navbar() {
     <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-ink-950/60 backdrop-blur-md">
       <nav aria-label="Primary" className="container-page flex h-20 items-center justify-between">
         <a href="#home" className="flex flex-col leading-none" aria-label="CONTINUUM Digital, home">
-          <span className="text-lg font-semibold tracking-[0.2em] text-white">CONTINUUM</span>
-          <span className="mt-1 text-[10px] tracking-[0.4em] text-electric-300">DIGITAL</span>
+          <img
+            src="/brand/continuum-logo-full.png"
+            alt=""
+            width="1000"
+            height="546"
+            decoding="async"
+            className="block h-14 w-auto sm:h-16"
+          />
         </a>
 
         <ul className="hidden items-center gap-8 md:flex">

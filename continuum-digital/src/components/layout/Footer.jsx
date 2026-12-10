@@ -21,7 +21,13 @@ export default function Footer() {
       <div className="container-page">
         <div className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
           <motion.div {...columnMotion(0)}>
-            <p className="text-lg font-semibold tracking-[0.2em] text-white">{site.brandName}</p>
+            <img
+              src="/brand/continuum-logo-footer.png"
+              alt="CONTINUUM DIGITAL"
+              width="640"
+              height="350"
+              className="h-auto w-48 sm:w-56"
+            />
             <p className="mt-3 text-xs font-medium uppercase tracking-[0.2em] text-electric-300">
               {site.tagline}
             </p>
