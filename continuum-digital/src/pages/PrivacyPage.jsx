@@ -42,19 +42,17 @@ export default function PrivacyPage() {
               <h2 id="who-we-are" className="text-2xl font-semibold text-white">1. Who we are</h2>
               <div className="mt-5 space-y-4 text-base leading-relaxed text-mist-400">
                 <p>
-                  CONTINUUM DIGITAL is a digital agency being established by its founders, based in
-                  Pune, Maharashtra, India. It offers website development, business automation and
-                  digital growth services. The agency is not yet formally registered.
+                  CONTINUUM DIGITAL is a digital agency being established by its founders in Pune,
+                  Maharashtra, India. We provide website development, business automation and digital
+                  growth services.
                 </p>
                 <p>
-                  Founders responsible for this policy and for enquiries:{' '}
-                  <ToConfirm>
-                    [TO CONFIRM: names of the founders, or the person responsible for handling
-                    enquiries]
-                  </ToConfirm>
+                  We are currently preparing our business for formal registration.
                 </p>
-                <p>Contact: continuumdigital.team@gmail.com</p>
-                <p>WhatsApp: +91 87678 67635</p>
+                <p>
+                  For privacy-related questions, contact us at:
+                  continuumdigital.team@gmail.com
+                </p>
               </div>
             </section>
 
@@ -89,11 +87,28 @@ export default function PrivacyPage() {
                 3. How we use enquiry information
               </h2>
               <div className="mt-5 space-y-4 text-base leading-relaxed text-mist-400">
+                <p>We use the information you provide to:</p>
+                <ul className="space-y-3">
+                  <li className={bulletClass}>
+                    {bulletDot}
+                    <span>Respond to your enquiries.</span>
+                  </li>
+                  <li className={bulletClass}>
+                    {bulletDot}
+                    <span>Discuss the services you are interested in.</span>
+                  </li>
+                  <li className={bulletClass}>
+                    {bulletDot}
+                    <span>Prepare proposals and quotations when requested.</span>
+                  </li>
+                  <li className={bulletClass}>
+                    {bulletDot}
+                    <span>Communicate about active projects.</span>
+                  </li>
+                </ul>
                 <p>
-                  We use the information you send to respond to your enquiry, discuss the services you
-                  asked about, and prepare a proposal or follow-up if you ask for one. We do not use
-                  enquiry details to send marketing messages.{' '}
-                  <ToConfirm>[TO CONFIRM: that no marketing use is planned.]</ToConfirm>
+                  We do not use contact-form enquiry information to send unsolicited marketing or
+                  promotional messages.
                 </p>
               </div>
             </section>
@@ -168,11 +183,16 @@ export default function PrivacyPage() {
               <h2 id="retention" className="text-2xl font-semibold text-white">7. Retention</h2>
               <div className="mt-5 space-y-4 text-base leading-relaxed text-mist-400">
                 <p>
-                  We keep enquiry information for{' '}
-                  <ToConfirm>[TO CONFIRM: retention period]</ToConfirm>{' '}
-                  and then delete it, unless we need it to meet a legal obligation or to manage an active
-                  project. Emails in our inbox follow the retention settings of our email account.
-                  Formspree retention follows its own policy as described in section 5.
+                  We aim to retain enquiry information for up to 12 months after the last communication
+                  relating to the enquiry.
+                </p>
+                <p>
+                  Information associated with an active project or legal obligation may need to be
+                  retained for longer where necessary.
+                </p>
+                <p>
+                  Emails and submissions held by third-party providers may follow their own retention
+                  policies and settings.
                 </p>
               </div>
             </section>
@@ -181,14 +201,22 @@ export default function PrivacyPage() {
               <h2 id="security" className="text-2xl font-semibold text-white">8. Security</h2>
               <div className="mt-5 space-y-4 text-base leading-relaxed text-mist-400">
                 <p>
-                  We take reasonable steps to protect your information. The contact form is served over
-                  HTTPS{' '}
-                  <ToConfirm>[TO CONFIRM: the live site is served over HTTPS]</ToConfirm>. Access to
-                  the enquiry inbox is limited to the people who work on your enquiry.{' '}
-                  <ToConfirm>[TO CONFIRM: this access practice is in place]</ToConfirm>. The website
-                  does not store payment details or passwords. No method of sending information over the
-                  internet is completely secure, so please avoid sending sensitive personal information
-                  through the form.
+                  Access to the business enquiry inbox is restricted to the two founders of CONTINUUM
+                  DIGITAL.{' '}
+                  <ToConfirm>
+                    [TO CONFIRM: access to the Formspree dashboard is also restricted to the two founders]
+                  </ToConfirm>
+                </p>
+                <p>
+                  We take reasonable steps to protect enquiry information. However, no method of
+                  electronic transmission or storage is completely secure.
+                </p>
+                <p>
+                  Please avoid submitting sensitive personal information through our contact form.
+                </p>
+                <p>
+                  The contact form is served over HTTPS.{' '}
+                  <ToConfirm>[TO CONFIRM: the live site is served over HTTPS]</ToConfirm>
                 </p>
               </div>
             </section>
@@ -199,16 +227,18 @@ export default function PrivacyPage() {
               </h2>
               <div className="mt-5 space-y-4 text-base leading-relaxed text-mist-400">
                 <p>
-                  You can ask us to access, correct or delete the personal information we hold about you,
-                  or to stop using it, by emailing continuumdigital.team@gmail.com. We will respond within{' '}
-                  <ToConfirm>[TO CONFIRM: response timeframe]</ToConfirm>.
+                  You may contact us at continuumdigital.team@gmail.com to request access to, correction
+                  of, or deletion of personal information we hold about you.
                 </p>
                 <p>
-                  Where applicable data protection law gives you additional rights, we will consider
-                  your requests in line with that law.{' '}
+                  We aim to acknowledge and respond to privacy-related requests within 30 days, subject
+                  to applicable legal requirements.
+                </p>
+                <p>
+                  Your rights may also depend on the data protection laws applicable to you.{' '}
                   <ToConfirm>
-                    [TO CONFIRM: the founders, ideally with legal advice, decide which data protection
-                    laws are referenced here, for example the Digital Personal Data Protection Act, 2023]
+                    [TO CONFIRM: which data protection laws are referenced here, for example the Digital
+                    Personal Data Protection Act, 2023, ideally after legal advice]
                   </ToConfirm>
                 </p>
               </div>
