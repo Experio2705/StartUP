@@ -38,7 +38,7 @@ export function validateEnquiry(values) {
   } else if (details.length < 20) {
     errors.projectDetails = 'Please add a few more details (at least 20 characters).'
   } else if (details.length > 2000) {
-    errors.projectDetails = 'Please add a few more details (at least 20 characters).'
+    errors.projectDetails = 'Please keep project details under 2000 characters.'
   }
 
   return errors

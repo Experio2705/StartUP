@@ -27,9 +27,11 @@ const fieldClass = (hasError) =>
 export default function EnquiryForm() {
   const [values, setValues] = useState(INITIAL_VALUES)
   const [errors, setErrors] = useState({})
+  const [generalErrors, setGeneralErrors] = useState([])
   const [status, setStatus] = useState('idle')
   const [hasSubmitted, setHasSubmitted] = useState(false)
   const fieldRefs = useRef({})
+  const isSubmittingRef = useRef(false)
   const emailLink = getMailtoLink()
   const whatsappLink = getWhatsappLink()
 
@@ -44,26 +46,54 @@ export default function EnquiryForm() {
     }
   }
 
+  const focusFirstError = (fieldErrors) => {
+    const firstInvalid = FIELD_ORDER.find((field) => fieldErrors[field])
+    fieldRefs.current[firstInvalid]?.focus()
+  }
+
   const handleSubmit = async (event) => {
     event.preventDefault()
+    if (isSubmittingRef.current) return
+
+    isSubmittingRef.current = true
     setHasSubmitted(true)
-    const nextErrors = validateEnquiry(values)
-    setErrors(nextErrors)
+    setGeneralErrors([])
 
-    const firstInvalid = FIELD_ORDER.find((field) => nextErrors[field])
-    if (firstInvalid) {
-      fieldRefs.current[firstInvalid]?.focus()
-      return
+    try {
+      const clientErrors = validateEnquiry(values)
+      setErrors(clientErrors)
+
+      const firstInvalid = FIELD_ORDER.find((field) => clientErrors[field])
+      if (firstInvalid) {
+        fieldRefs.current[firstInvalid]?.focus()
+        setStatus('idle')
+        return
+      }
+
+      setStatus('submitting')
+      const result = await submitEnquiry(values)
+
+      if (result.status === 'success') {
+        setValues(INITIAL_VALUES)
+        setErrors({})
+        setStatus('success')
+      } else if (result.status === 'validation_error') {
+        setErrors(result.fieldErrors)
+        setGeneralErrors(result.general ?? [])
+        setStatus('validation_error')
+        focusFirstError(result.fieldErrors)
+      } else {
+        setStatus(result.status)
+      }
+    } finally {
+      isSubmittingRef.current = false
     }
-
-    setStatus('submitting')
-    const result = await submitEnquiry(values)
-    setStatus(result.status)
   }
 
   const resetForm = () => {
     setValues(INITIAL_VALUES)
     setErrors({})
+    setGeneralErrors([])
     setHasSubmitted(false)
     setStatus('idle')
   }
@@ -90,7 +120,7 @@ export default function EnquiryForm() {
     </div>
   )
 
-  const panel = (() => {
+  const resultPanel = (() => {
     if (status === 'success') {
       return (
         <motion.div
@@ -102,7 +132,7 @@ export default function EnquiryForm() {
         >
           <CheckCircle2 size={40} className="text-electric-300" aria-hidden="true" />
           <h3 className="mt-5 text-2xl font-semibold text-white">
-            Thanks, your enquiry has been received.
+            Thanks, your enquiry has been received. We'll get back to you soon.
           </h3>
           <button type="button" onClick={resetForm} className="btn-primary mt-8">
             Send another enquiry
@@ -111,7 +141,7 @@ export default function EnquiryForm() {
       )
     }
 
-    if (status === 'error') {
+    if (status === 'error' || status === 'spam') {
       return (
         <motion.div
           key="error"
@@ -122,7 +152,8 @@ export default function EnquiryForm() {
         >
           <AlertCircle size={40} className="text-signal-500" aria-hidden="true" />
           <h3 className="mt-5 text-xl font-semibold text-white">
-            Something went wrong. Please try again, or contact us directly
+            We couldn't send your enquiry. Your details are still here, so please try again or email us
+            directly.
           </h3>
           {directLinks}
           <button type="button" onClick={() => setStatus('idle')} className="btn-ghost mt-6">
@@ -156,6 +187,8 @@ export default function EnquiryForm() {
     return null
   })()
 
+  const showForm = status === 'idle' || status === 'submitting' || status === 'validation_error'
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 16 }}
@@ -165,7 +198,7 @@ export default function EnquiryForm() {
       className="surface-glass p-6 sm:p-8"
     >
       <AnimatePresence mode="wait">
-        {status === 'idle' || status === 'submitting' ? (
+        {showForm ? (
           <motion.form
             key="form"
             initial={{ opacity: 0 }}
@@ -175,6 +208,14 @@ export default function EnquiryForm() {
             noValidate
             className="space-y-5"
           >
+            {generalErrors.length > 0 && (
+              <div role="alert" className="text-sm text-signal-400">
+                {generalErrors.map((message) => (
+                  <p key={message}>{message}</p>
+                ))}
+              </div>
+            )}
+
             <FormField id="fullName" label="Full Name" required error={errors.fullName}>
               <input
                 ref={(node) => {
@@ -249,12 +290,12 @@ export default function EnquiryForm() {
               </select>
             </FormField>
 
-            <FormField id="budget" label="Project Budget">
+            <FormField id="budget" label="Project Budget" error={errors.budget}>
               <select
                 value={values.budget}
                 onChange={updateField}
                 disabled={status === 'submitting'}
-                className={fieldClass(false)}
+                className={fieldClass(Boolean(errors.budget))}
               >
                 <option value="">Select a range (optional)</option>
                 <option>Under ₹10,000</option>
@@ -276,6 +317,7 @@ export default function EnquiryForm() {
                   fieldRefs.current.projectDetails = node
                 }}
                 rows={5}
+                maxLength={2000}
                 value={values.projectDetails}
                 onChange={updateField}
                 disabled={status === 'submitting'}
@@ -283,6 +325,9 @@ export default function EnquiryForm() {
                 className={`${fieldClass(Boolean(errors.projectDetails))} resize-y`}
               />
             </FormField>
+            <p aria-live="off" className="-mt-3 text-right text-xs text-mist-600">
+              {values.projectDetails.length} / 2000
+            </p>
 
             <div className="hidden" aria-hidden="true">
               <label htmlFor="company_website">Company website</label>
@@ -294,6 +339,7 @@ export default function EnquiryForm() {
                 autoComplete="off"
                 value={values.company_website}
                 onChange={updateField}
+                disabled={status === 'submitting'}
               />
             </div>
 
@@ -313,7 +359,17 @@ export default function EnquiryForm() {
             </button>
           </motion.form>
         ) : (
-          panel
+          <motion.div
+            key="result"
+            role={
+              status === 'success' || status === 'not_configured' ? 'status' : 'alert'
+            }
+            aria-live={
+              status === 'success' || status === 'not_configured' ? 'polite' : 'assertive'
+            }
+          >
+            {resultPanel}
+          </motion.div>
         )}
       </AnimatePresence>
     </motion.div>
