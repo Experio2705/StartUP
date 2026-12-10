@@ -5,24 +5,22 @@ const STEPS = [
   {
     number: '01',
     title: 'Discover',
-    description: 'We understand your business, audience, goals and requirements.',
+    description: 'Understand the business, audience, goals and requirements.',
   },
   {
     number: '02',
     title: 'Plan & Design',
-    description: 'We define the right solution and create a clear design and development plan.',
+    description: 'Define the right solution and create a clear design and development plan.',
   },
   {
     number: '03',
     title: 'Build & Launch',
-    description:
-      'We develop, test and launch your solution with attention to quality and performance.',
+    description: 'Develop, test and launch the solution with attention to quality and performance.',
   },
   {
     number: '04',
     title: 'Support & Grow',
-    description:
-      'We provide ongoing support and help improve your digital presence over time.',
+    description: 'Provide ongoing support and help improve the digital presence over time.',
   },
 ]
 

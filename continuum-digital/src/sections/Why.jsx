@@ -6,7 +6,7 @@ const FEATURES = [
   {
     icon: Target,
     title: 'Built Around Your Business',
-    description: 'We understand your business goals first and create solutions that fit your actual needs.',
+    description: 'We understand your goals first and create solutions that fit your actual business needs.',
   },
   {
     icon: Code,
@@ -23,8 +23,7 @@ const FEATURES = [
   {
     icon: Headphones,
     title: 'Long-Term Support',
-    description:
-      "We don't disappear after launch. We can help maintain, improve and support your digital presence as your business grows.",
+    description: 'We can help maintain, improve and support your digital presence as your business grows.',
   },
 ]
 
