@@ -70,7 +70,7 @@ export default function Hero() {
             className="mt-6 text-balance text-4xl font-semibold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl xl:text-7xl"
           >
             We Build. We Automate.{' '}
-            <span className="text-electric-400">Grow.</span>
+            We <span className="text-electric-400">Grow.</span>
           </motion.h1>
 
           <motion.p
