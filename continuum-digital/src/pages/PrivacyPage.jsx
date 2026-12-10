@@ -56,7 +56,7 @@ export default function PrivacyPage() {
           <p className="text-xs font-medium uppercase tracking-[0.3em] text-electric-300">Legal</p>
           <h1 className="mt-4 text-3xl font-semibold text-white sm:text-4xl">Privacy Policy</h1>
           <p className="mt-6 text-base leading-relaxed text-mist-400">
-            Last updated: <ToConfirm>[to be added on publication]</ToConfirm>
+            Last updated: <ToConfirm>10 December 2026</ToConfirm>
           </p>
 
           <div className="mt-14 space-y-14">
