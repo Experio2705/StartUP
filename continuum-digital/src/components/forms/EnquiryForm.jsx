@@ -359,10 +359,9 @@ export default function EnquiryForm() {
             </button>
             {status === 'idle' && (
               <p className="mt-3 text-xs leading-relaxed text-mist-400">
-                Your details are used only to respond to your enquiry and to discuss the services you
-                asked about. They are sent through Formspree to our team. Read our{' '}
+                By submitting this form, you acknowledge that you have read our{' '}
                 <a
-                  href="/privacy.html"
+                  href="/privacy"
                   className="text-electric-300 underline underline-offset-2 hover:text-electric-400"
                 >
                   Privacy Policy

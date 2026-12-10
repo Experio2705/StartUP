@@ -124,7 +124,7 @@ export default function Footer({ homePath = '' }) {
         <div className="flex flex-col gap-3 border-t border-white/10 py-6 text-sm text-mist-400 sm:flex-row sm:items-center sm:justify-between">
           <p>© {CURRENT_YEAR} CONTINUUM DIGITAL. All rights reserved.</p>
           <a
-            href="/privacy.html"
+            href="/privacy"
             className="transition-colors duration-300 ease-premium hover:text-electric-300"
           >
             Privacy Policy
