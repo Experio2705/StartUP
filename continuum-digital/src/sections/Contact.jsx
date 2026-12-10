@@ -1,12 +1,37 @@
+import { motion } from 'framer-motion'
+import ContactInfo from '../components/contact/ContactInfo.jsx'
+import EnquiryForm from '../components/forms/EnquiryForm.jsx'
+import SectionHeading from '../components/ui/SectionHeading.jsx'
+
 export default function Contact() {
   return (
-    <section id="contact" className="bg-ink-950 py-24 sm:py-32">
+    <section id="contact" className="scroll-mt-20 bg-ink-950 py-24 sm:py-32">
       <div className="container-page">
-        <p className="text-xs font-medium uppercase tracking-[0.3em] text-electric-300">Contact</p>
-        <h2 className="mt-4 text-3xl font-semibold text-white sm:text-4xl">Let's start a conversation</h2>
-        <p className="mt-6 max-w-2xl text-base leading-relaxed text-mist-400">
-          Placeholder content for project enquiries and contact details.
-        </p>
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+        >
+          <SectionHeading
+            eyebrow="Let's Talk"
+            title="Have a Project in Mind?"
+            description="Whether you need a new website, business automation or help growing your digital presence, let's discuss how we can help."
+            align="center"
+          />
+        </motion.div>
+
+        <div className="mt-14 grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-14">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.08 }}
+          >
+            <ContactInfo />
+          </motion.div>
+          <EnquiryForm />
+        </div>
       </div>
     </section>
   )
