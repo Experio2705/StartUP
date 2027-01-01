@@ -1,0 +1,36 @@
+<!doctype html>
+<html>
+<head>
+  <base target="_top">
+  <style>
+    :root{font-family:Arial,sans-serif;color:#18232a;background:#f4f7f8}*{box-sizing:border-box}body{margin:0;padding:26px}header{display:flex;justify-content:space-between;align-items:center;gap:16px;max-width:1200px;margin:0 auto 22px}h1{font-size:27px;margin:0}.muted{color:#68777e;font-size:13px}.wrap{max-width:1200px;margin:auto}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}.card,.panel{background:white;border:1px solid #e2e9ec;border-radius:14px;padding:18px}.label{color:#68777e;font-size:13px}.metric{font-size:30px;font-weight:700;margin-top:8px}.grid{display:grid;grid-template-columns:1fr 2fr;gap:14px}.panel h2{font-size:17px;margin:0 0 14px}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #edf1f2}th{color:#68777e;font-weight:600}td{vertical-align:top}.scroll{overflow:auto}.pill{display:inline-block;padding:4px 8px;border-radius:12px;background:#edf5f2;color:#12644f}.err{color:#a33}@media(max-width:760px){body{padding:16px}.cards{grid-template-columns:1fr}.grid{grid-template-columns:1fr}header{align-items:flex-start;flex-direction:column}}
+  </style>
+</head>
+<body>
+  <header><h1>Lead dashboard</h1><div class="muted" id="updated">Loading…</div></header>
+  <main class="wrap">
+    <section class="cards">
+      <div class="card"><div class="label">Enquiries today</div><div class="metric" id="todayLeads">—</div></div>
+      <div class="card"><div class="label">Landing page visits today</div><div class="metric" id="todayViews">—</div></div>
+      <div class="card"><div class="label">Deals closed this month</div><div class="metric" id="monthClosed">—</div></div>
+    </section>
+    <section class="grid">
+      <div class="panel"><h2>By source</h2><div class="scroll"><table><thead><tr><th>Source</th><th>Visits</th><th>Enquiries</th></tr></thead><tbody id="sources"></tbody></table></div></div>
+      <div class="panel"><h2>Recent enquiries</h2><div class="scroll"><table><thead><tr><th>Received</th><th>Name</th><th>Phone</th><th>Source</th><th>Looking for</th><th>Stage</th></tr></thead><tbody id="leads"></tbody></table></div></div>
+    </section>
+    <p class="muted" id="message"></p>
+  </main>
+  <script>
+    function safe(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+    function render(d){
+      document.getElementById('todayLeads').textContent=d.todayLeads;
+      document.getElementById('todayViews').textContent=d.todayViews;
+      document.getElementById('monthClosed').textContent=d.monthClosed;
+      document.getElementById('updated').textContent='Updated '+new Date(d.refreshedAt).toLocaleString();
+      document.getElementById('sources').innerHTML=d.sources.map(s=>`<tr><td>${safe(s.source)}</td><td>${s.visits}</td><td>${s.enquiries}</td></tr>`).join('')||'<tr><td colspan="3">No source activity yet</td></tr>';
+      document.getElementById('leads').innerHTML=d.leads.map(l=>`<tr><td>${safe(new Date(l['Created At']).toLocaleString())}</td><td>${safe(l.Name)}</td><td>${safe(l.Phone)}</td><td><span class="pill">${safe(l.Source)}</span></td><td>${safe([l.BHK,l.Area,l.Budget].filter(Boolean).join(' · '))}</td><td>${safe(l.Stage)}</td></tr>`).join('')||'<tr><td colspan="6">No enquiries yet</td></tr>';
+    }
+    google.script.run.withSuccessHandler(render).withFailureHandler(e=>{document.getElementById('updated').textContent='Could not load dashboard';document.getElementById('message').className='err';document.getElementById('message').textContent=e.message||String(e);}).getDashboardData();
+  </script>
+</body>
+</html>

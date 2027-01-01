@@ -1,0 +1,52 @@
+<!doctype html>
+<html>
+<head>
+  <base target="_top">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root{font-family:Arial,sans-serif;color:#17212b;background:#f4f7f8}*{box-sizing:border-box}body{margin:0;padding:28px 16px}.card{max-width:520px;margin:0 auto;background:#fff;border:1px solid #e3e9ec;border-radius:18px;padding:26px;box-shadow:0 8px 28px #1a34400d}h1{font-size:26px;margin:0 0 8px}p{color:#52616b;line-height:1.5}.field{margin:18px 0}label{display:block;font-weight:600;margin:0 0 7px}input,select{width:100%;padding:13px;border:1px solid #bcc9cf;border-radius:9px;font-size:16px;background:white}.consent{display:flex;gap:10px;align-items:flex-start;font-weight:400;line-height:1.4}.consent input{width:18px;height:18px;margin-top:2px}.button{width:100%;padding:14px;border:0;border-radius:10px;background:#116b58;color:white;font-weight:700;font-size:16px;cursor:pointer}.status{min-height:24px;margin-top:14px;color:#116b58}.small{font-size:12px;color:#667780}
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1><?= businessName ?></h1>
+    <p>Tell us what you’re looking for. Our team will follow up with suitable properties.</p>
+    <form id="leadForm">
+      <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required maxlength="100"></div>
+      <div class="field"><label for="phone">Mobile number</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="10 digit mobile number" required></div>
+      <div class="field"><label for="budget">Budget (optional)</label><select id="budget"><option value="">Choose budget</option><option>Under 50 lakh</option><option>50–70 lakh</option><option>70–90 lakh</option><option>Above 90 lakh</option></select></div>
+      <div class="field"><label for="area">Preferred area (optional)</label><input id="area" maxlength="100" placeholder="e.g. Baner"></div>
+      <div class="field"><label for="bhk">Configuration (optional)</label><select id="bhk"><option value="">Choose BHK</option><option>1 BHK</option><option>2 BHK</option><option>3 BHK</option><option>4+ BHK</option></select></div>
+      <div class="field"><label class="consent"><input id="consent" type="checkbox" required><span>I agree that this business may contact me on WhatsApp about my enquiry. I can ask them to stop at any time.</span></label></div>
+      <button class="button" id="submitButton" type="submit">Send enquiry</button>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+      <div class="small">We use these details to respond to your property enquiry.</div>
+    </form>
+  </main>
+  <script>
+    const tracking = {source: '<?= source ?>', campaign: '<?= campaign ?>', content: '<?= content ?>', term: '<?= term ?>'};
+    google.script.run.logLandingView(tracking);
+    document.getElementById('leadForm').addEventListener('submit', function(ev) {
+      ev.preventDefault();
+      const btn = document.getElementById('submitButton');
+      const status = document.getElementById('status');
+      btn.disabled = true; status.textContent = 'Sending…';
+      google.script.run.withSuccessHandler(function() {
+        status.textContent = 'Thanks. Your enquiry has been received.';
+        document.getElementById('leadForm').reset(); btn.disabled = false;
+      }).withFailureHandler(function(err) {
+        status.textContent = err && err.message ? err.message : 'Could not send. Please try again.';
+        btn.disabled = false;
+      }).submitLead({
+        name: document.getElementById('name').value,
+        phone: document.getElementById('phone').value,
+        budget: document.getElementById('budget').value,
+        area: document.getElementById('area').value,
+        bhk: document.getElementById('bhk').value,
+        consent: document.getElementById('consent').checked,
+        source: tracking.source, campaign: tracking.campaign, content: tracking.content, term: tracking.term
+      });
+    });
+  </script>
+</body>
+</html>
